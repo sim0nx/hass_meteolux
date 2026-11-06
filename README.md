@@ -1,6 +1,5 @@
 # MeteoLux
 
-[![HACS Custom](https://img.shields.io/badge/HACS-Custom-41BDF5.svg)](https://hacs.xyz/docs/faq/custom_repositories)
 [![Validate](https://github.com/sim0nx/hass_meteolux/actions/workflows/validate.yml/badge.svg)](https://github.com/sim0nx/hass_meteolux/actions/workflows/validate.yml)
 
 <img src="custom_components/hass_meteolux/brand/icon.png" alt="MeteoLux logo" width="128">
@@ -12,12 +11,19 @@ Luxembourg. It uses the public MeteoLux API through
 
 ## Installation
 
-Add this repository as a custom repository in HACS, or copy
-`custom_components/hass_meteolux` into your Home Assistant
-`config/custom_components` folder. Requires Home Assistant 2025.3 or newer;
-the integration logo is shown from Home Assistant 2026.3 onwards.
+<!-- ha-marketplace:exclude-start -->
 
-## Configuration
+### Home Assistant 2026.11 or later
+
+[![Open your Home Assistant instance and open a repository in the Marketplace.](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=sim0nx&repository=hass_meteolux)
+
+Open the link above, or go to **Settings > Marketplace** and search for **MeteoLux** and click on **Install**.
+
+### Home Assistant < 2026.11
+
+Use HACS 2.0 or later. In **HACS** search for **MeteoLux** and click on **Install**.
+
+<!-- ha-marketplace:exclude-end -->
 
 Add the integration from **Settings → Devices & services** and pick one of
 the places MeteoLux publishes forecasts for. Add the integration again for
