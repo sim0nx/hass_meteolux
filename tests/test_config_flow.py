@@ -2,7 +2,7 @@
 
 from unittest.mock import MagicMock
 
-import httpx
+import httpx2
 from meteolux.exceptions import NotFoundError
 import pydantic
 import pytest
@@ -59,7 +59,7 @@ async def test_already_configured(
 @pytest.mark.parametrize(
     "error",
     [
-        pytest.param(httpx.ConnectError("boom"), id="network"),
+        pytest.param(httpx2.ConnectError("boom"), id="network"),
         pytest.param(NotFoundError("gone"), id="not_found"),
         pytest.param(pydantic.ValidationError.from_exception_data("x", []), id="data"),
     ],

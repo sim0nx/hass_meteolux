@@ -3,7 +3,7 @@
 from unittest.mock import MagicMock
 
 from freezegun.api import FrozenDateTimeFactory
-import httpx
+import httpx2
 from meteolux.exceptions import NotFoundError
 import pytest
 from pytest_homeassistant.common import MockConfigEntry
@@ -128,12 +128,12 @@ async def test_existing_entry(
 @pytest.mark.parametrize(
     "error",
     [
-        pytest.param(httpx.ConnectError("boom"), id="network"),
+        pytest.param(httpx2.ConnectError("boom"), id="network"),
         pytest.param(
-            httpx.HTTPStatusError(
+            httpx2.HTTPStatusError(
                 "error",
-                request=httpx.Request("GET", "https://x"),
-                response=httpx.Response(500),
+                request=httpx2.Request("GET", "https://x"),
+                response=httpx2.Response(500),
             ),
             id="http_error",
         ),
@@ -152,6 +152,7 @@ async def test_setup_retry(
     await hass.config_entries.async_setup(mock_config_entry.entry_id)
     await hass.async_block_till_done()
     assert mock_config_entry.state is ConfigEntryState.SETUP_RETRY
+    assert mock_config_entry.reason == f"Error fetching MeteoLux data: {error}"
 
 
 @pytest.mark.usefixtures("mock_client")

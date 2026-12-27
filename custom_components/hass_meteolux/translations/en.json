@@ -15,5 +15,10 @@
       "already_configured": "This place is already configured.",
       "cannot_connect": "Failed to connect to the MeteoLux API."
     }
+  },
+  "exceptions": {
+    "update_failed": {
+      "message": "Error fetching MeteoLux data: {error}"
+    }
   }
 }

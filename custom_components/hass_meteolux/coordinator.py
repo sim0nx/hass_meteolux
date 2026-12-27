@@ -5,7 +5,7 @@ import datetime
 import logging
 from typing import TYPE_CHECKING
 
-import httpx
+import httpx2
 from meteolux import AsyncMeteoLuxClient
 from meteolux.exceptions import MeteoLuxError
 from meteolux.models import WeatherResponse
@@ -31,8 +31,8 @@ from .const import (
 
 _LOGGER = logging.getLogger(__name__)
 
-# The client lets httpx and pydantic errors through, only 404s are wrapped.
-API_ERRORS = (MeteoLuxError, httpx.HTTPError, pydantic.ValidationError)
+# The client lets httpx2 and pydantic errors through, only 404s are wrapped.
+API_ERRORS = (MeteoLuxError, httpx2.HTTPError, pydantic.ValidationError)
 
 type MeteoluxConfigEntry = ConfigEntry[MeteoluxDataUpdateCoordinator]
 
@@ -100,7 +100,11 @@ class MeteoluxDataUpdateCoordinator(DataUpdateCoordinator[MeteoluxData]):
                 long=float(self.config_entry.data[CONF_LONGITUDE]),
             )
         except API_ERRORS as err:
-            raise UpdateFailed(f"Error fetching MeteoLux data: {err}") from err
+            raise UpdateFailed(
+                translation_domain=DOMAIN,
+                translation_key="update_failed",
+                translation_placeholders={"error": str(err)},
+            ) from err
 
         return MeteoluxData(
             weather=weather,

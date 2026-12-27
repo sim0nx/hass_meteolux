@@ -4,12 +4,13 @@
   "categories": ["weather_alerts.forecasts"],
   "codeowners": ["@sim0nx"],
   "config_flow": true,
+  "connectivity": ["cloud"],
   "dependencies": [],
   "documentation": "https://github.com/sim0nx/hass_meteolux",
   "integration_type": "service",
   "iot_class": "cloud_polling",
   "issue_tracker": "https://github.com/sim0nx/hass_meteolux/issues",
   "loggers": ["meteolux"],
-  "requirements": ["python-meteolux~=0.1"],
-  "version": "0.2.1"
+  "requirements": ["python-meteolux~=0.2"],
+  "version": "0.2.2"
 }

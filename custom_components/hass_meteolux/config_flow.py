@@ -5,7 +5,7 @@ from typing import Any
 
 from meteolux import AsyncMeteoLuxClient
 from meteolux.models import BookmarkCity
-import voluptuous as vol
+import probatio
 
 from homeassistant.config_entries import ConfigFlow, ConfigFlowResult
 from homeassistant.const import CONF_LATITUDE, CONF_LONGITUDE
@@ -64,9 +64,9 @@ class MeteoluxConfigFlow(ConfigFlow, domain=DOMAIN):
         ]
         return self.async_show_form(
             step_id="user",
-            data_schema=vol.Schema(
+            data_schema=probatio.Schema(
                 {
-                    vol.Required(CONF_CITY): SelectSelector(
+                    probatio.Required(CONF_CITY): SelectSelector(
                         SelectSelectorConfig(
                             options=options, mode=SelectSelectorMode.DROPDOWN
                         )

@@ -15,5 +15,10 @@
       "already_configured": "Dieser Ort ist bereits eingerichtet.",
       "cannot_connect": "Verbindung zur MeteoLux-API fehlgeschlagen."
     }
+  },
+  "exceptions": {
+    "update_failed": {
+      "message": "Fehler beim Abrufen der MeteoLux-Daten: {error}"
+    }
   }
 }

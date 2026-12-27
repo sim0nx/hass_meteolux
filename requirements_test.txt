@@ -1,5 +1,5 @@
 # Keep the constraints and pytest-homeassistant on the same Home Assistant version.
 -c https://raw.githubusercontent.com/home-assistant/core/2026.12.3/homeassistant/package_constraints.txt
 pytest-homeassistant==2026.12.3
-python-meteolux~=0.1
+python-meteolux~=0.2
 ruff==0.17.5
