@@ -11,5 +11,5 @@
   "issue_tracker": "https://github.com/sim0nx/hass_meteolux/issues",
   "loggers": ["meteolux"],
   "requirements": ["python-meteolux~=0.1"],
-  "version": "0.2.0"
+  "version": "0.2.1"
 }
