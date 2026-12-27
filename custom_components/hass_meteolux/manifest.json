@@ -1,6 +1,7 @@
 {
   "domain": "hass_meteolux",
   "name": "MeteoLux",
+  "categories": ["weather_alerts.forecasts"],
   "codeowners": ["@sim0nx"],
   "config_flow": true,
   "dependencies": [],

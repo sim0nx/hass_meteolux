@@ -6,7 +6,7 @@ from freezegun.api import FrozenDateTimeFactory
 import httpx
 from meteolux.exceptions import NotFoundError
 import pytest
-from pytest_homeassistant_custom_component.common import MockConfigEntry
+from pytest_homeassistant.common import MockConfigEntry
 from syrupy.assertion import SnapshotAssertion
 
 from custom_components.hass_meteolux.const import CONF_CITY_ID, DOMAIN
@@ -39,7 +39,10 @@ async def test_weather_state(
     """Test the current conditions."""
     freezer.move_to(NOW)
     await _setup(hass, mock_config_entry)
-    assert hass.states.get(WEATHER_ENTITY_ID) == snapshot
+    state = hass.states.get(WEATHER_ENTITY_ID)
+    # Plain keys, as the attribute enums differ between Home Assistant versions.
+    attributes = {str(key): value for key, value in state.attributes.items()}
+    assert {"state": state.state, "attributes": attributes} == snapshot
 
 
 @pytest.mark.usefixtures("mock_client")

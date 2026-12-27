@@ -36,7 +36,7 @@ jobs:
         with:
           python-version: "3.14"
           activate-environment: true
-      - run: uv pip install -r requirements_test.txt ruff
+      - run: uv pip install -r requirements_test.txt
       - run: ruff check .
       - run: ruff format --check .
       - run: pytest

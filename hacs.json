@@ -2,5 +2,5 @@
     "name": "MeteoLux",
     "country": "LU",
     "hacs": "2.0",
-    "homeassistant": "2025.3.0"
+    "homeassistant": "2026.11.0"
 }

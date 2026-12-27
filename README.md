@@ -13,15 +13,11 @@ Luxembourg. It uses the public MeteoLux API through
 
 <!-- ha-marketplace:exclude-start -->
 
-### Home Assistant 2026.11 or later
+Requires Home Assistant 2026.11 or later.
 
 [![Open your Home Assistant instance and open a repository in the Marketplace.](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=sim0nx&repository=hass_meteolux)
 
 Open the link above, or go to **Settings > Marketplace** and search for **MeteoLux** and click on **Install**.
-
-### Home Assistant < 2026.11
-
-Use HACS 2.0 or later. In **HACS** search for **MeteoLux** and click on **Install**.
 
 <!-- ha-marketplace:exclude-end -->
 

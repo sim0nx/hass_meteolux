@@ -6,7 +6,7 @@ import httpx
 from meteolux.exceptions import NotFoundError
 import pydantic
 import pytest
-from pytest_homeassistant_custom_component.common import MockConfigEntry
+from pytest_homeassistant.common import MockConfigEntry
 
 from custom_components.hass_meteolux.const import CONF_CITY, CONF_CITY_ID, DOMAIN
 from homeassistant.config_entries import SOURCE_USER
